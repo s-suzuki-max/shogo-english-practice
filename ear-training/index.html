@@ -262,13 +262,19 @@ function showMode(on){
  byId('show-list').setAttribute('aria-pressed',String(!on));byId('show-quiz').setAttribute('aria-pressed',String(on));
  if(on)paint();else {++playAttempt; audio.pause()}
 }
-function openQuiz(next){
+function openQuiz(next,scrollToQuiz=false){
  if(next!==mode){mode=next;loadRound()}
  byId('quiz-title').textContent=titles[mode];byId('q-restart').textContent=mode==='review'?'もう一周する':'シャッフルしてもう一周';showMode(true);
- byId(current()?(current().file?'q-play':'q-reveal'):'q-restart').focus();
+ byId(current()?(current().file?'q-play':'q-reveal'):'q-restart').focus({preventScroll:scrollToQuiz});
+ if(scrollToQuiz){
+  const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  byId('quiz').scrollIntoView({behavior,block:'start'});
+ }
 }
 byId('show-list').addEventListener('click',()=>showMode(false));byId('show-quiz').addEventListener('click',()=>openQuiz('all'));
-byId('start-trial').addEventListener('click',()=>openQuiz('all'));byId('start-review').addEventListener('click',()=>openQuiz('review'));byId('start-new').addEventListener('click',()=>openQuiz('new'));
+byId('start-trial').addEventListener('click',()=>openQuiz('all',true));
+byId('start-review').addEventListener('click',()=>openQuiz('review',true));
+byId('start-new').addEventListener('click',()=>openQuiz('new',true));
 byId('q-play').addEventListener('click',()=>{
  if(!current()?.file)return;
  const ticket=++playAttempt; byId('q-note').textContent='';
