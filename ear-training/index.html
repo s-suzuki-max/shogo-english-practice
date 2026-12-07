@@ -20,7 +20,7 @@ main{padding:25px 0 50px}.intro{background:#e6efe6;border:1px solid var(--line);
 
 .listening-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px}.listening-options select{display:block;width:100%;min-height:45px;padding:8px 12px;margin-top:4px;border:1px solid #68887d;border-radius:10px;background:white;color:var(--ink);font:inherit}.listening-options select:focus-visible{outline:3px solid #2764cf;outline-offset:4px}#listening .quiz-controls button{min-width:6.2rem}#listening-text{margin:.5rem 0}
 </style>
-<script defer src="./listening-v1.js"></script>
+<script defer src="./listening-v2.js"></script>
 </head>
 <body>
 <header class="hero"><div class="wrap"><div class="brand">SHOGO ENGLISH ／ リスニング練習帳</div><h1>英語のつながる音 <span>50</span></h1><p>「全部知ってる単語なのに聞こえない」を、ひとつずつ解消。</p><div class="labels"><span>会話データから厳選</span><span>中学英語で復習</span><span>全50問・音声つき</span></div><section class="ear-plan" aria-labelledby="ear-plan-title">
@@ -58,9 +58,10 @@ main{padding:25px 0 50px}.intro{background:#e6efe6;border:1px solid var(--line);
       <select id="listening-mode">
         <option value="review">動画の復習（10問）</option>
         <option value="practice">動画以外の練習（40問）</option>
+        <option value="all">全50問シャッフル</option>
       </select>
     </label>
-    <label for="listening-order">順番
+    <label id="listening-order-field" for="listening-order">順番
       <select id="listening-order">
         <option value="normal">通常順</option>
         <option value="shuffle">シャッフル</option>
