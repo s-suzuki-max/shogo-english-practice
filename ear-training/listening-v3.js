@@ -21,6 +21,21 @@
   details.append(listeningCue);
   details.querySelector('summary').textContent = 'いまの例文・日本語訳・音のコツを見る';
   const credits = find('listening-en-credit');
+  const vocabulary = find('listening-vocabulary');
+  const wordNotes = {
+    '12': 'kettle＝やかん、（電気）ケトル ／ put the kettle on＝お湯を沸かす',
+    '20': 'it worked＝うまくいった',
+    '22': 'be out of ～＝〜を切らしている',
+    '25': 'sort of＝なんとなく・ちょっと',
+    '29': 'the good ones＝いいもの（ones は前に出たものを指します）',
+    '30': 'I’ve got to run.＝もう行かなくちゃ',
+    '34': 'as far as I know＝私の知る限り',
+    '36': 'and things like that＝〜とか、そういうもの',
+    '37': 'a couple of＝2つほど',
+    '44': 'my phone was dead＝スマホの充電が切れていた',
+    '47': 'a bit of＝少しの',
+    '49': 'Give me a second.＝ちょっと待って'
+  };
   const dataset = { review: coffeeReviewSamples, practice: samples.filter(item => !isReview(item.id)) };
   dataset.all = [...dataset.review, ...dataset.practice];
   const urls = { review: './listening-ja-review-v1.json', practice: './listening-ja-practice-v1.json' };
@@ -56,6 +71,9 @@
     nextButton.disabled = !current || phase === 'loading' || current.index >= total - 1;
     find('listening-en').textContent = item?.en || '';
     find('listening-ja').textContent = current?.pack?.[item?.id]?.ja || '';
+    const words = item && wordNotes[item.id];
+    vocabulary.textContent = words ? '単語・表現の意味：' + words : '';
+    vocabulary.hidden = !words;
     const cue = item?.cue?.trim();
     listeningCue.textContent = cue ? '音のコツ：' + cue : '';
     listeningCue.hidden = !cue;
