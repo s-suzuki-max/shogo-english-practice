@@ -12,6 +12,12 @@
   const status = find('listening-status');
   const position = find('listening-position');
   const details = find('listening-text');
+  const listeningCue = document.createElement('p');
+  listeningCue.className = 'cue';
+  listeningCue.id = 'listening-cue';
+  listeningCue.hidden = true;
+  details.append(listeningCue);
+  details.querySelector('summary').textContent = 'いまの例文・日本語訳・音のコツを見る';
   const credits = find('listening-en-credit');
   const dataset = { review: coffeeReviewSamples, practice: samples.filter(item => !isReview(item.id)) };
   dataset.all = [...dataset.review, ...dataset.practice];
@@ -46,6 +52,9 @@
     resetButton.disabled = !current;
     find('listening-en').textContent = item?.en || '';
     find('listening-ja').textContent = current?.pack?.[item?.id]?.ja || '';
+    const cue = item?.cue?.trim();
+    listeningCue.textContent = cue ? '音のコツ：' + cue : '';
+    listeningCue.hidden = !cue;
     details.hidden = !item || !current.pack;
     credits.textContent = !item ? '英語：公開中の練習用音声' : item.recordingBy === 'shogo' ? '英語：しょうご本人の録音' :
       '英語：OpenAIのAI合成音声';
