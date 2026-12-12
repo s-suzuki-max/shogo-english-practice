@@ -20,7 +20,7 @@ main{padding:25px 0 50px}.intro{background:#e6efe6;border:1px solid var(--line);
 
 .listening-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px}.listening-options select{display:block;width:100%;min-height:45px;padding:8px 12px;margin-top:4px;border:1px solid #68887d;border-radius:10px;background:white;color:var(--ink);font:inherit}.listening-options select:focus-visible{outline:3px solid #2764cf;outline-offset:4px}#listening .quiz-controls button{min-width:6.2rem}#listening-text{margin:.5rem 0}
 </style>
-<script defer src="./listening-v3.js"></script>
+<script defer src="./listening-v3.js?v=20261212-nav"></script>
 </head>
 <body>
 <header class="hero"><div class="wrap"><div class="brand">SHOGO ENGLISH ／ リスニング練習帳</div><h1>英語のつながる音 <span>50</span></h1><p>「全部知ってる単語なのに聞こえない」を、ひとつずつ解消。</p><div class="labels"><span>会話データから厳選</span><span>中学英語で復習</span><span>全50問・音声つき</span></div><section class="ear-plan" aria-labelledby="ear-plan-title">
@@ -73,6 +73,10 @@ main{padding:25px 0 50px}.intro{background:#e6efe6;border:1px solid var(--line);
   <div class="quiz-controls">
     <button id="listening-toggle" class="main-btn" type="button">▶ 再生する</button>
     <button id="listening-reset" type="button" disabled>停止</button>
+  </div>
+  <div class="quiz-controls" role="group" aria-label="再生する問題を移動">
+    <button id="listening-previous" type="button" disabled>← 1つ戻る</button>
+    <button id="listening-next" type="button" disabled>1つ進む →</button>
   </div>
   <p id="listening-status" class="status" role="status"></p>
   <details id="listening-text" hidden>

@@ -6,6 +6,8 @@
   const heroLaunch = find('start-listening');
   const toggle = find('listening-toggle');
   const resetButton = find('listening-reset');
+  const previousButton = find('listening-previous');
+  const nextButton = find('listening-next');
   const modeSelect = find('listening-mode');
   const orderSelect = find('listening-order');
   const orderField = find('listening-order-field');
@@ -50,6 +52,8 @@
       phase === 'paused' || phase === 'error' ? '再開' :
       phase === 'done' ? 'もう一周する' : '▶ 再生する';
     resetButton.disabled = !current;
+    previousButton.disabled = !current || phase === 'loading' || current.index === 0;
+    nextButton.disabled = !current || phase === 'loading' || current.index >= total - 1;
     find('listening-en').textContent = item?.en || '';
     find('listening-ja').textContent = current?.pack?.[item?.id]?.ja || '';
     const cue = item?.cue?.trim();
@@ -98,6 +102,27 @@
     run.phase = 'paused';
     stopNode(run);
     paint(message);
+  }
+
+  function moveQuestion(step) {
+    const run = current;
+    if (!run || run.phase === 'loading') return;
+    const target = run.index + step;
+    if (target < 0 || target >= run.items.length) return;
+
+    const wasPlaying = run.phase === 'playing';
+    stopNode(run);
+    run.index = target;
+    run.offset = 0;
+    run.buffer = null;
+    run.next = null;
+
+    if (wasPlaying) {
+      void playQuestion(run);
+    } else {
+      run.phase = 'paused';
+      paint('一時停止中です。「再開」でこの問題の最初から聞けます。');
+    }
   }
 
   async function loadPack(mode, signal) {
@@ -276,6 +301,8 @@
     else if (current?.phase !== 'loading') void startOrResume();
   });
   resetButton.addEventListener('click', () => reset('停止しました。'));
+  previousButton.addEventListener('click', () => moveQuestion(-1));
+  nextButton.addEventListener('click', () => moveQuestion(1));
   for (const select of [modeSelect, orderSelect]) {
     select.addEventListener('change', () => reset('選び直しました。「再生する」を押してください。'));
   }
